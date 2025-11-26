@@ -1,0 +1,1179 @@
+	<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>BR BR SHOP - Мужская стрижка и бритье</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background-color: #0a0a0a;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #ff7b00;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            margin: 0 10px;
+            animation: bounceIn 0.6s ease both;
+        }
+
+        nav ul li:nth-child(1) { animation-delay: 0.1s; }
+        nav ul li:nth-child(2) { animation-delay: 0.2s; }
+        nav ul li:nth-child(3) { animation-delay: 0.3s; }
+        nav ul li:nth-child(4) { animation-delay: 0.4s; }
+        nav ul li:nth-child(5) { animation-delay: 0.5s; }
+        nav ul li:nth-child(6) { animation-delay: 0.6s; }
+        nav ul li:nth-child(7) { animation-delay: 0.7s; }
+        nav ul li:nth-child(8) { animation-delay: 0.8s; }
+        nav ul li:nth-child(9) { animation-delay: 0.9s; }
+        nav ul li:nth-child(10) { animation-delay: 1s; }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #f5f5f5;
+            font-weight: 600;
+            transition: all 0.3s;
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: block;
+        }
+        
+        nav ul li a:hover {
+            background-color: #ff7b00;
+            transform: translateY(-2px);
+        }
+        
+        nav ul li a.active {
+            background-color: #ff7b00;
+            box-shadow: 0 4px 8px rgba(255, 123, 0, 0.3);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
+            background-size: cover;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            color: #ff7b00;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+        
+        .page {
+            display: none;
+            padding: 40px 0;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            color: #ff7b00;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #ff7b00;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        
+        .breadcrumb {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        .breadcrumb a {
+            color: #ff7b00;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .service-card {
+            background-color: #1a1a1a;
+            padding: 25px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            border: 1px solid #333;
+            text-align: center;
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+        .service-card:nth-child(4) { animation-delay: 0.4s; }
+        .service-card:nth-child(5) { animation-delay: 0.5s; }
+        .service-card:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 123, 0, 0.2);
+            border-color: #ff7b00;
+        }
+        
+        .service-card h3 {
+            color: #ff7b00;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .service-card .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff7b00;
+            margin: 15px 0;
+        }
+        
+        .service-card .duration {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .price-list {
+            background-color: #1a1a1a;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid #333;
+        }
+        
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #333;
+            transition: background-color 0.2s;
+            animation: priceReveal 0.5s ease both;
+        }
+
+        .price-item:nth-child(1) { animation-delay: 0.1s; }
+        .price-item:nth-child(2) { animation-delay: 0.2s; }
+        .price-item:nth-child(3) { animation-delay: 0.3s; }
+        .price-item:nth-child(4) { animation-delay: 0.4s; }
+        .price-item:nth-child(5) { animation-delay: 0.5s; }
+        .price-item:nth-child(6) { animation-delay: 0.6s; }
+        .price-item:nth-child(7) { animation-delay: 0.7s; }
+        .price-item:nth-child(8) { animation-delay: 0.8s; }
+
+        @keyframes priceReveal {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .price-item:hover {
+            background-color: #222;
+        }
+        
+        .price-item:last-child {
+            border-bottom: none;
+        }
+        
+        .masters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .master-card {
+            background-color: #1a1a1a;
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            border: 1px solid #333;
+            padding: 20px;
+            text-align: center;
+            animation: flipIn 0.8s ease both;
+        }
+
+        .master-card:nth-child(1) { animation-delay: 0.2s; }
+        .master-card:nth-child(2) { animation-delay: 0.4s; }
+        .master-card:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes flipIn {
+            from {
+                opacity: 0;
+                transform: perspective(400px) rotateY(90deg);
+            }
+            to {
+                opacity: 1;
+                transform: perspective(400px) rotateY(0deg);
+            }
+        }
+        
+        .master-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 123, 0, 0.2);
+            border-color: #ff7b00;
+        }
+        
+        .master-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff7b00;
+            font-size: 3rem;
+            transition: all 0.5s;
+            position: relative;
+        }
+
+        .master-photo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #ff7b00;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .master-card:hover .master-photo::after {
+            opacity: 0.2;
+        }
+
+        .master-card:hover .master-photo {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .master-card h3 {
+            color: #ff7b00;
+            margin-bottom: 10px;
+        }
+        
+        .master-card p {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .login-form {
+            max-width: 450px;
+            margin: 0 auto;
+            background-color: #1a1a1a;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 1px solid #333;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #ff7b00;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: #222;
+            border: 1px solid #333;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            color: #f5f5f5;
+        }
+        
+        .form-group input:focus {
+            border-color: #ff7b00;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 123, 0, 0.2);
+        }
+        
+        .contact-info {
+            background-color: #1a1a1a;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid #333;
+        }
+        
+        .contact-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .contact-item strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #ff7b00;
+        }
+        
+        footer {
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+            border-top: 2px solid #ff7b00;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #ff7b00;
+            color: #0a0a0a;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(255, 123, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255, 123, 0, 0.4);
+            background: #ff8c1a;
+        }
+        
+        .about-content {
+            background-color: #1a1a1a;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            line-height: 1.7;
+            border: 1px solid #333;
+        }
+        
+        .about-content p {
+            margin-bottom: 20px;
+        }
+        
+        .page-content {
+            background-color: #1a1a1a;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 1px solid #333;
+        }
+        
+        .home-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .feature-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            background: #1a1a1a;
+            padding: 30px 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+            border: 1px solid #333;
+            position: relative;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: #ff7b00;
+            border-radius: 50%;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0.1;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0px);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff7b00;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: #ff7b00;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .gallery-item {
+            background-color: #333;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.3s;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            animation: zoomIn 0.5s ease both;
+        }
+
+        .gallery-item:nth-child(1) { animation-delay: 0.1s; }
+        .gallery-item:nth-child(2) { animation-delay: 0.2s; }
+        .gallery-item:nth-child(3) { animation-delay: 0.3s; }
+        .gallery-item:nth-child(4) { animation-delay: 0.4s; }
+        .gallery-item:nth-child(5) { animation-delay: 0.5s; }
+        .gallery-item:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(255, 123, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .schedule-table th, .schedule-table td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #333;
+        }
+        
+        .schedule-table th {
+            background-color: #ff7b00;
+            color: #0a0a0a;
+            font-weight: bold;
+        }
+        
+        .schedule-table tr:nth-child(even) {
+            background-color: #222;
+        }
+        
+        .schedule-table tr:hover {
+            background-color: #2a2a2a;
+        }
+
+        .schedule-table tr {
+            animation: slideInRight 0.5s ease both;
+        }
+
+        .schedule-table tr:nth-child(1) { animation-delay: 0.1s; }
+        .schedule-table tr:nth-child(2) { animation-delay: 0.2s; }
+        .schedule-table tr:nth-child(3) { animation-delay: 0.3s; }
+        .schedule-table tr:nth-child(4) { animation-delay: 0.4s; }
+        .schedule-table tr:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .contracts-list {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 1px solid #333;
+        }
+        
+        .contract-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .contract-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 5px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .home-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            .schedule-table {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* --- дополнительные селекторы (по заданию) --- */
+
+        /* Селектор по тегу */
+        label {
+            font-size: 1rem;
+        }
+
+        /* Селектор по классу */
+        .form-group input:hover {
+            border-color: #ff7b00;
+        }
+
+        /* Селектор по ID */
+        #task-form {
+            margin-top: 20px;
+        }
+
+        /* Дочерний селектор */
+        .form-group > input {
+            font-weight: 600;
+        }
+
+        /* Селектор атрибута */
+        input[type="tel"] {
+            letter-spacing: 1px;
+        }
+
+        /* Псевдокласс */
+        input:focus {
+            border-color: #ff7b00;
+        }
+
+        /* Пульсирующая анимация для CTA кнопок */
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 123, 0, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 123, 0, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 123, 0, 0);
+            }
+        }
+
+        .btn.pulse {
+            animation: pulse 2s infinite;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link active" data-page="home">Главная</a></li>
+                <li><a href="#" class="nav-link" data-page="services">Услуги</a></li>
+                <li><a href="#" class="nav-link" data-page="masters">Мастера</a></li>
+                <li><a href="#" class="nav-link" data-page="gallery">Галерея</a></li>
+                <li><a href="#" class="nav-link" data-page="schedule">Расписание</a></li>
+                <!-- пункт "Контракты" удалён -->
+                <li><a href="#" class="nav-link" data-page="prices">Цены</a></li>
+                <li><a href="#" class="nav-link" data-page="about">О нас</a></li>
+                <li><a href="#" class="nav-link" data-page="account">Личный кабинет</a></li>
+                <li><a href="#" class="nav-link" data-page="contacts">Контакты</a></li>
+                <li><a href="#" class="nav-link" data-page="formpage">Форма</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <h1>BARBERSHOP</h1>
+        <p>Мужские стрижки и бритье на высшем уровне</p>
+    </section>
+    
+    <div class="container">
+        <div id="home" class="page active">
+            <h2 class="section-title">Добро пожаловать в наш барбершоп</h2>
+            <div class="page-content">
+                <p>Мы создаем стиль для настоящих мужчин. Наши мастера с многолетним опытом помогут вам выглядеть безупречно в любой ситуации.</p>
+                
+                <div class="feature-cards">
+                    <div class="feature-card">
+                        <h3>Качество</h3>
+                        <p>Используем только профессиональные инструменты и средства</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Опыт</h3>
+                        <p>Наши мастера с опытом работы от 5 лет</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Атмосфера</h3>
+                        <p>Мужская атмосфера и комфортная обстановка</p>
+                    </div>
+                </div>
+                
+                <div class="home-buttons">
+                    <a href="#" class="btn nav-link pulse" data-page="services">Посмотреть услуги</a>
+                    <a href="#" class="btn nav-link pulse" data-page="schedule">Записаться онлайн</a>
+                    <a href="#" class="btn nav-link pulse" data-page="contacts">Связаться с нами</a>
+                </div>
+            </div>
+        </div>
+        
+        <div id="services" class="page">
+            <h2 class="section-title">Услуги</h2>
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Главная</a> &gt; Услуги
+            </div>
+            <div class="page-content">
+                <p>Мы предлагаем полный спектр услуг для ухода за внешностью современного мужчины:</p>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h3>Мужская стрижка</h3>
+                        <p>Классическая или современная стрижка с учетом особенностей ваших волос и формы лица</p>
+                        <div class="price">1500 руб.</div>
+                        <div class="duration">60 минут</div>
+                    </div>
+                    <div class="service-card">
+                        <h3>Стрижка машинкой</h3>
+                        <p>Быстрая и аккуратная стрижка с использованием профессиональных машинок</p>
+                        <div class="price">800 руб.</div>
+                        <div class="duration">30 минут</div>
+                    </div>
+                    <div class="service-card">
+                        <h3>Бритье опасной бритвой</h3>
+                        <p>Традиционное бритье с распариванием кожи и использованием профессиональных средств</p>
+                        <div class="price">1200 руб.</div>
+                        <div class="duration">45 минут</div>
+                    </div>
+                    <div class="service-card">
+                        <h3>Стрижка + Бритье</h3>
+                        <p>Комплексный уход: стрижка и бритье опасной бритвой по специальной цене</p>
+                        <div class="price">2200 руб.</div>
+                        <div class="duration">90 минут</div>
+                    </div>
+                    <div class="service-card">
+                        <h3>Королевское бритье</h3>
+                        <p>Эксклюзивная услуга с массажем и уходом за кожей после бритья</p>
+                        <div class="price">1800 руб.</div>
+                        <div class="duration">60 минут</div>
+                    </div>
+                    <div class="service-card">
+                        <h3>Оформление бороды</h3>
+                        <p>Стрижка, формирование и укладка борды с использованием профессиональных средств</p>
+                        <div class="price">1000 руб.</div>
+                        <div class="duration">40 минут</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="masters" class="page">
+            <h2 class="section-title">Наши мастера</h2>
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Главная</a> &gt; Мастера
+            </div>
+            <div class="page-content">
+                <p>Наша команда профессионалов с многолетним опытом работы:</p>
+                
+                <div class="masters-grid">
+                    <div class="master-card">
+                        <div class="master-photo">А</div>
+                        <h3>Алексей</h3>
+                        <p>Старший барбер</p>
+                        <p>Опыт: 8 лет</p>
+                        <p>Специализация: классические стрижки, бритье</p>
+                    </div>
+                    <div class="master-card">
+                        <div class="master-photo">Д</div>
+                        <h3>Дмитрий</h3>
+                        <p>Топ-барбер</p>
+                        <p>Опыт: 6 лет</p>
+                        <p>Специализация: современные стрижки, оформление бороды</p>
+                    </div>
+                    <div class="master-card">
+                        <div class="master-photo">М</div>
+                        <h3>Максим</h3>
+                        <p>Барбер</p>
+                        <p>Опыт: 4 года</p>
+                        <p>Специализация: стрижки машинкой, детские стрижки</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="gallery" class="page">
+            <h2 class="section-title">Галерея работ</h2>
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Главная</a> &gt; Галерея
+            </div>
+            <div class="page-content">
+                <p>Примеры наших работ:</p>
+                <div class="gallery-grid">
+                    <div class="gallery-item">Классическая стрижка</div>
+                    <div class="gallery-item">Модная стрижка</div>
+                    <div class="gallery-item">Оформление бороды</div>
+                    <div class="gallery-item">Бритье опасной бритвой</div>
+                    <div class="gallery-item">Стрижка машинкой</div>
+                    <div class="gallery-item">Комплексный уход</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="schedule" class="page">
+            <h2 class="section-title">Расписание</h2>
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Главная</a> &gt; Расписание
+            </div>
+            <div class="page-content">
+                <p>Расписание работы наших мастеров:</p>
+                
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Время</th>
+                            <th>Понедельник</th>
+                            <th>Вторник</th>
+                            <th>Среда</th>
+                            <th>Четверг</th>
+                            <th>Пятница</th>
+                            <th>Суббота</th>
+                            <th>Воскресенье</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>10:00-12:00</td>
+                            <td>Алексей</td>
+                            <td>Дмитрий</td>
+                            <td>Максим</td>
+                            <td>Алексей</td>
+                            <td>Дмитрий</td>
+                            <td>Алексей</td>
+                            <td>Выходной</td>
+                        </tr>
+                        <tr>
+                            <td>12:00-14:00</td>
+                            <td>Дмитрий</td>
+                            <td>Максим</td>
+                            <td>Алексей</td>
+                            <td>Дмитрий</td>
+                            <td>Максим</td>
+                            <td>Дмитрий</td>
+                            <td>Выходной</td>
+                        </tr>
+                        <tr>
+                            <td>14:00-16:00</td>
+                            <td>Максим</td>
+                            <td>Алексей</td>
+                            <td>Дмитрий</td>
+                            <td>Максим</td>
+                            <td>Алексей</td>
+                            <td>Максим</td>
+                            <td>Выходной</td>
+                        </tr>
+                        <tr>
+                            <td>16:00-18:00</td>
+                            <td>Алексей</td>
+                            <td>Дмитрий</td>
+                            <td>Максим</td>
+                            <td>Алексей</td>
+                            <td>Дмитрий</td>
+                            <td>Алексей</td>
+                            <td>Выходной</td>
+                        </tr>
+                        <tr>
+                            <td>18:00-20:00</td>
+                            <td>Дмитрий</td>
+                            <td>Максим</td>
+                            <td>Алексей</td>
+                            <td>Дмитрий</td>
+                            <td>Максим</td>
+                            <td>Дмитрий</td>
+                            <td>Выходной</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="#" class="btn nav-link pulse" data-page="account">Записаться онлайн</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="formpage" class="page">
+            <h2 class="section-title">Учебная форма</h2>
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Главная</a> &gt; Форма
+            </div>
+
+            <form id="task-form" class="login-form">
+                <div class="form-group">
+                    <label for="fullname">ФИО</label>
+                    <input type="text" id="fullname" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone-form">Телефон</label>
+                    <input type="tel" id="phone-form" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="option">Выберите услугу</label>
+                    <select id="option" class="form-select" required>
+                        <option disabled selected value="">---</option>
+                        <option>Стрижка</option>
+                        <option>Бритьё</option>
+                        <option>Оформление бороды</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn" style="width:100%;">Отправить</button>
+            </form>
+        </div>
+
+        <div id="prices" class="page">
+            <h2 class="section-title">Цены</h2>
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Главная</a> &gt; Цены
+            </div>
+            <div class="price-list">
+                <h3 style="text-align: center; margin-bottom: 30px; color: #ff7b00;">Прайс-лист</h3>
+                <div class="price-item">
+                    <span>Мужская стрижка</span>
+                    <span>1500 руб.</span>
+                </div>
+                <div class="price-item">
+                    <span>Стрижка машинкой</span>
+                    <span>800 руб.</span>
+                </div>
+                <div class="price-item">
+                    <span>Детская стрижка (до 12 лет)</span>
+                    <span>1000 руб.</span>
+                </div>
+                <div class="price-item">
+                    <span>Бритье опасной бритвой</span>
+                    <span>1200 руб.</span>
+                </div>
+                <div class="price-item">
+                    <span>Королевское бритье</span>
+                    <span>1800 руб.</span>
+                </div>
+                <div class="price-item">
+                    <span>Оформление бороды</span>
+                    <span>1000 руб.</span>
+                </div>
+                <div class="price-item">
+                    <span>Стрижка + Бритье</span>
+                    <span>2200 руб.</span>
+                </div>
+                <div class="price-item">
+                    <span>Стрижка + Оформление бороды</span>
+                    <span>2000 руб.</span>
+                </div>
+            </div>
+        </div>
+        
+        <div id="about" class="page">
+            <h2 class="section-title">О нас</h2>
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Главная</a> &gt; О нас
+            </div>
+            <div class="about-content">
+                <p>BARBERSHOP - это не просто место, где можно подстричься. Это мужское пространство, где царит особая атмосфера, где можно отдохнуть, пообщаться и получить качественные услуги от настоящих профессионалов.</p>
+                
+                <p>Наш барбершоп был открыт в 2015 году и с тех пор мы помогаем мужчинам выглядеть стильно и ухоженно. Мы следим за последними тенденциями в мужских стрижках и постоянно повышаем квалификацию наших мастеров.</p>
+                
+                <p>Мы используем только профессиональные инструменты и средства известных брендов, чтобы обеспечить высочайшее качество услуг. Наша цель - не просто выполнить работу, а создать индивидуальный образ, который подчеркнет вашу индивидуальность.</p>
+                
+                <p>Мы ценим каждого клиента и стремимся сделать ваше пребывание у нас максимально комфортным. Добро пожаловать в наш барбершоп!</p>
+            </div>
+        </div>
+        
+        <div id="account" class="page">
+            <h2 class="section-title">Личный кабинет</h2>
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Главная</a> &gt; Личный кабинет
+            </div>
+            <div class="login-form">
+                <h3 style="text-align: center; margin-bottom: 30px; color: #ff7b00;">Авторизация</h3>
+                <div class="form-group">
+                    <label for="login">Логин или Email</label>
+                    <input type="text" id="login" placeholder="Введите ваш логин или email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" placeholder="Введите ваш пароль">
+                </div>
+                <button class="btn" style="width: 100%;">Войти</button>
+                <p style="text-align: center; margin-top: 20px;">Нет аккаунта? <a href="#" style="color: #ff7b00;">Зарегистрируйтесь</a></p>
+            </div>
+        </div>
+        
+        <div id="contacts" class="page">
+            <h2 class="section-title">Контакты</h2>
+            <div class="breadcrumb">
+                <a href="#" class="nav-link" data-page="home">Главная</a> &gt; Контакты
+            </div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>Номер телефона</strong>
+                    <p>+7-999-123-45-67</p>
+                </div>
+                <div class="contact-item">
+                    <strong>Адрес</strong>
+                    <p>ул. Мужская, 19</p>
+                </div>
+                <div class="contact-item">
+                    <strong>Email</strong>
+                    <p>info@barbershop.ru</p>
+                </div>
+                <div class="contact-item">
+                    <strong>Режим работы</strong>
+                    <p>Пн-Пт: 10:00-20:00<br>Сб: 10:00-18:00<br>Вс: выходной</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#" class="btn nav-link pulse" data-page="account">Записаться онлайн</a>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 BARBERSHOP. Все права защищены.</p>
+        <p style="margin-top: 10px; opacity: 0.8;">Создано с любовью к мужскому стилю</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            function showPage(pageId) {
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                const target = document.getElementById(pageId);
+                if (target) {
+                    target.classList.add('active');
+                } else {
+                    // если id не найден, показываем главную
+                    document.getElementById('home').classList.add('active');
+                }
+                
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            showPage('home');
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
